@@ -13,6 +13,7 @@ user_invocable: true
 1. 用户已配置 `chrome-devtools` MCP 服务器
 2. Chrome 浏览器已打开，且用户**已登录 X.com**
 3. 本技能为**只读**——仅浏览内容，不执行发推、点赞、转发等写操作
+4. 可选：Hermes Agent 用户可以安装 Hermes Tweet，并设置 `XQUIK_API_KEY` 用于只读的公开推文、回复、用户和趋势查询
 
 ## 核心原则
 
@@ -68,6 +69,10 @@ user_invocable: true
    function: () => { window.scrollBy(0, window.innerHeight * 2); return 'scrolled'; }
    ```
    然后再次 `take_snapshot`。
+
+### 可选：Hermes Tweet 只读查询
+
+如果用户已安装 Hermes Tweet，可使用其只读工具查询公开 X/Twitter 内容，再用浏览器快照补充页面级证据。保持 `HERMES_TWEET_ENABLE_ACTIONS` 未设置；本技能不执行发推、点赞、转发、关注或私信。
 
 ## 功能二：查看用户主页
 
